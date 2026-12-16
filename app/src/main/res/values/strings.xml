@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Registro de Visitante</string>
+    <string name="titulo_formulario">Registro de visitante</string>
+    <string name="subtitulo_formulario">Completa los datos para registrar tu visita.</string>
+    <string name="hint_nombre">Nombre completo</string>
+    <string name="hint_correo">Correo electrónico</string>
+    <string name="hint_numero">Número de gafete (1 a 999)</string>
+    <string name="etiqueta_motivo">Motivo de la visita</string>
+    <string name="opcion_a">Trámite</string>
+    <string name="opcion_b">Reunión</string>
+    <string name="menu_guardar">Guardar</string>
+    <string name="menu_limpiar">Limpiar</string>
+    <string name="menu_acerca">Acerca de</string>
+    <string name="error_nombre_vacio">El nombre no puede estar vacío.</string>
+    <string name="error_nombre_corto">El nombre debe tener al menos 3 caracteres.</string>
+    <string name="error_correo">El correo debe contener una arroba (@) y un punto (.).</string>
+    <string name="error_numero">El número de gafete debe ser un número válido.</string>
+    <string name="error_rango">El número de gafete debe estar entre 1 y 999.</string>
+    <string name="error_opcion">Selecciona un motivo de visita.</string>
+    <string name="mensaje_guardado">Registro guardado correctamente.</string>
+    <string name="mensaje_limpiado">Los campos se limpiaron.</string>
+    <string name="acerca_titulo">Acerca de</string>
+    <string name="acerca_texto">Desarrollado por Itzel Joseline Sánchez Hernández\nMatrícula: 250930</string>
+    <string name="resumen_titulo">Resumen del registro</string>
+</resources>
