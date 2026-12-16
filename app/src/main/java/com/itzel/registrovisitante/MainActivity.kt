@@ -149,7 +149,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun mostrarResumen(nombre: String, correo: String, numero: String, motivo: String) {
-        txtResultado.text = getString(
+        txtResultado.text = getString(R.string.resumen_titulo) + "\n\n" + getString(
             R.string.resumen_datos,
             nombre,
             correo,
