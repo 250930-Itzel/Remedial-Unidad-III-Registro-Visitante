@@ -21,6 +21,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var grpOpcion: RadioGroup
     private lateinit var txtResultado: TextView
 
+    private val preferencias by lazy {
+        getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -75,7 +79,7 @@ class MainActivity : AppCompatActivity() {
             errores.add(getString(R.string.error_nombre_corto))
         }
 
-        if (!correo.contains("@") || !correo.contains(".")) {
+        if (!correo.contains("@") || !correo.substringAfter("@", "").contains(".")) {
             errores.add(getString(R.string.error_correo))
         }
 
@@ -91,42 +95,68 @@ class MainActivity : AppCompatActivity() {
 
         if (errores.isNotEmpty()) {
             AlertDialog.Builder(this)
-                .setTitle("Revisa el formulario")
+                .setTitle(R.string.dialogo_error_titulo)
                 .setMessage(errores.joinToString("\n\n"))
-                .setPositiveButton("Aceptar", null)
+                .setPositiveButton(R.string.boton_aceptar, null)
                 .show()
             return
         }
 
-        val motivo = if (opcionId == R.id.opcionA) {
-            getString(R.string.opcion_a)
-        } else {
-            getString(R.string.opcion_b)
+        val motivo = when (opcionId) {
+            R.id.opcionA -> getString(R.string.opcion_a)
+            R.id.opcionB -> getString(R.string.opcion_b)
+            else -> return
         }
 
         guardarDatos(nombre, correo, numeroTexto, opcionId)
-        txtResultado.text = "${getString(R.string.resumen_titulo)}\n\nNombre: $nombre\nCorreo: $correo\nNúmero de gafete: $numeroTexto\nMotivo: $motivo"
-        txtResultado.visibility = View.VISIBLE
+        mostrarResumen(nombre, correo, numeroTexto, motivo)
         Toast.makeText(this, R.string.mensaje_guardado, Toast.LENGTH_SHORT).show()
     }
 
     private fun guardarDatos(nombre: String, correo: String, numero: String, opcionId: Int) {
-        val prefs = getSharedPreferences("datos", Context.MODE_PRIVATE)
-        prefs.edit()
-            .putString("nombre", nombre)
-            .putString("correo", correo)
-            .putString("numero", numero)
-            .putInt("opcion", opcionId)
+        preferencias.edit()
+            .putString(KEY_NOMBRE, nombre)
+            .putString(KEY_CORREO, correo)
+            .putString(KEY_NUMERO, numero)
+            .putInt(KEY_OPCION, opcionId)
             .apply()
     }
 
     private fun recuperarDatos() {
-        val prefs = getSharedPreferences("datos", Context.MODE_PRIVATE)
-        txtNombre.setText(prefs.getString("nombre", ""))
-        txtCorreo.setText(prefs.getString("correo", ""))
-        txtNumero.setText(prefs.getString("numero", ""))
-        val opcionGuardada = prefs.getInt("opcion", -1)
-        if (opcionGuardada != -1) grpOpcion.check(opcionGuardada)
+        val nombre = preferencias.getString(KEY_NOMBRE, "").orEmpty()
+        val correo = preferencias.getString(KEY_CORREO, "").orEmpty()
+        val numero = preferencias.getString(KEY_NUMERO, "").orEmpty()
+        val opcionId = preferencias.getInt(KEY_OPCION, -1)
+
+        txtNombre.setText(nombre)
+        txtCorreo.setText(correo)
+        txtNumero.setText(numero)
+
+        if (opcionId != -1) {
+            grpOpcion.check(opcionId)
+        }
+
+        if (nombre.isNotBlank() && correo.isNotBlank() && numero.isNotBlank()) {
+            val motivo = when (opcionId) {
+                R.id.opcionA -> getString(R.string.opcion_a)
+                R.id.opcionB -> getString(R.string.opcion_b)
+                else -> null
+            }
+            if (motivo != null) {
+                mostrarResumen(nombre, correo, numero, motivo)
+            }
+        }
+    }
+
+    private fun mostrarResumen(nombre: String, correo: String, numero: String, motivo: String) {
+        txtResultado.text = getString(R.string.resumen_titulo) + "\n\n" + getString(
+            R.string.resumen_datos,
+            nombre,
+            correo,
+            numero,
+            motivo
+        )
+        txtResultado.visibility = View.VISIBLE
     }
 
     private fun limpiarCampos() {
@@ -136,7 +166,7 @@ class MainActivity : AppCompatActivity() {
         grpOpcion.clearCheck()
         txtResultado.text = ""
         txtResultado.visibility = View.GONE
-        getSharedPreferences("datos", Context.MODE_PRIVATE).edit().clear().apply()
+        preferencias.edit().clear().apply()
         Toast.makeText(this, R.string.mensaje_limpiado, Toast.LENGTH_SHORT).show()
     }
 
@@ -144,7 +174,15 @@ class MainActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle(R.string.acerca_titulo)
             .setMessage(R.string.acerca_texto)
-            .setPositiveButton("Aceptar", null)
+            .setPositiveButton(R.string.boton_aceptar, null)
             .show()
+    }
+
+    companion object {
+        private const val PREFS_NAME = "datos"
+        private const val KEY_NOMBRE = "nombre"
+        private const val KEY_CORREO = "correo"
+        private const val KEY_NUMERO = "numero"
+        private const val KEY_OPCION = "opcion"
     }
 }
