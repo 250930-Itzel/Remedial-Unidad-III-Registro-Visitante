@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.RegistroVisitante" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#2457A7</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:statusBarColor">#173B75</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
